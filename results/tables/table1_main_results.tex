@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Main 3-seed paired evaluation of Fast-RUA vs.\ Bayesian-RUA on LIBERO-PRO across 4B and 9B backbones under Clean, Noisy ($+3.5$\,cm bias), and Hard-Drift ($+6.0$\,cm bias) RGB-D regimes. Each pair shares identical tasks, seeds, and deterministic perturbations with zero ground-truth access.}
+\label{tab:main_results}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Model} & \textbf{Regime} & \textbf{Pairs} & \textbf{Fast-RUA (\%)} & \textbf{Bayesian-RUA (\%)} & \textbf{$\Delta$SR (pp)} & \textbf{W / L} & \textbf{McNemar $p$} & \textbf{Bias MAE (cm)} \\
+\midrule
+4B & Clean (0.0\,cm) & 48 & 58.3$\pm$7.2 & 58.3$\pm$3.6 & +0.0 & 1 / 1 & 1.000 & 0.12 \\
+4B & Noisy (+3.5\,cm) & 48 & 45.8$\pm$9.6 & 54.2$\pm$9.6 & \textbf{+8.3} & 7 / 3 & 0.344 & 0.20 \\
+4B & Hard-Drift (+6.0\,cm) & 24 & 25.0$\pm$12.5 & 66.7$\pm$19.1 & \textbf{+41.7} & 11 / 1 & \textbf{0.0063} & 0.21 \\
+4B & \textit{Degraded (Pooled)} & 72 & 38.9 & 58.3 & \textbf{+19.4} & 18 / 4 & \textbf{0.0043} & -- \\
+\midrule
+9B & Clean (0.0\,cm) & 48 & 68.8$\pm$0.0 & 68.8$\pm$0.0 & +0.0 & 0 / 0 & 1.000 & 0.12 \\
+9B & Noisy (+3.5\,cm) & 48 & 58.3$\pm$3.6 & 52.1$\pm$7.2 & -6.2 & 5 / 8 & 0.581 & 0.13 \\
+9B & Hard-Drift (+6.0\,cm) & 24 & 54.2$\pm$19.1 & 62.5$\pm$0.0 & \textbf{+8.3} & 4 / 2 & 0.688 & 0.19 \\
+9B & \textit{Degraded (Pooled)} & 72 & 56.9 & 55.6 & -1.4 & 9 / 10 & 1.000 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

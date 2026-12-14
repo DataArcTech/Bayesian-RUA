@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Model-Capacity $\times$ Active-Intervention Ablation on Fast-RUA-9B (3 seeds, 120 pairs). Speculative Turn-1 wrist probing (\texttt{v3}) degrades a strong 9B backbone by exhausting tight step budgets, whereas failure-gated probing (\texttt{v3.1}) preserves clean parity while retaining sub-2\,mm Step-0 Bayesian depth calibration.}
+\label{tab:ablation_9b}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Regime} & \textbf{Baseline (\%)} & \textbf{v3 (\%)} & \textbf{v3 Probes} & \textbf{v3.1 (\%)} & \textbf{v3.1 Probes} & \textbf{v3.1 $\Delta$SR (pp)} & \textbf{v3.1 Time (s)} \\
+\midrule
+Clean (0.0\,cm) & 68.8 & 60.4 & 0.60 & 68.8 & 0.06 & +0.0 & 133.6 \\
+Noisy (+3.5\,cm) & 58.3 & 50.0 & 0.77 & 52.1 & 0.21 & -6.2 & 152.5 \\
+Hard-Drift (+6.0\,cm) & 54.2 & 50.0 & 1.04 & 62.5 & 0.17 & +8.3 & 130.9 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,212 @@
+diff --git a/harness/src/rua_harness/benches/armhost.py b/harness/src/rua_harness/benches/armhost.py
+index 71c885a..53d7eed 100644
+--- a/harness/src/rua_harness/benches/armhost.py
++++ b/harness/src/rua_harness/benches/armhost.py
+@@ -218,6 +218,8 @@ class ArmHost:
+         self.dropped = False  # what the hand held slipped out during the current call
+         self.swung: list[list] = []  # [a point on a line, its direction, degrees arcs holding on turned about it]
+         self.scene = scene
++        self.perturber = None
++        self.depth_calibrator = None
+         self._views: tuple[int | None, dict[str, DepthView]] | None = None
+         if scene is not None:
+             scene.bind(self.views, hand=self._tcp)
+@@ -684,6 +686,9 @@ class ArmHost:
+         return R.Waited(steps=int(res["steps"]), step_s=self.step_s, steps_left=self._left(), notes=notes)
+ 
+     # -- pictures ----------------------------------------------------------------------------------
++    def invalidate_views(self) -> None:
++        self._views = None
++
+     def views(self, cams=None) -> dict[str, DepthView]:
+         """The cameras at this step (all rendered once per step; ``cams`` is for hosts whose pictures
+         are dear)."""
+@@ -698,8 +703,14 @@ class ArmHost:
+                 robot = obs["robot"].get(cam)
+                 if robot is None:
+                     robot = np.zeros(image.shape[:2], bool)
+-                views[cam] = DepthView(cam, image, obs["depth"][cam], camera, np.asarray(robot, bool),
+-                                       step=int(obs["step"]))
++                raw_d = obs["depth"][cam]
++                if self.perturber is not None:
++                    raw_d = self.perturber.perturb_depth(raw_d, cam=cam, step=int(obs["step"]))
++                corr_d = raw_d
++                if self.depth_calibrator is not None:
++                    corr_d = self.depth_calibrator.correct_depth(raw_d, cam=cam)
++                views[cam] = DepthView(cam, image, corr_d, camera, np.asarray(robot, bool),
++                                       step=int(obs["step"]), raw_depth=raw_d)
+             self._views = (step, views)
+         return self._views[1]
+ 
+diff --git a/harness/src/rua_harness/benches/egl.py b/harness/src/rua_harness/benches/egl.py
+index 8ec79ea..c0adbed 100644
+--- a/harness/src/rua_harness/benches/egl.py
++++ b/harness/src/rua_harness/benches/egl.py
+@@ -106,8 +106,10 @@ def egl_index(gpu: int, rows: list[dict] | None = None, smi: dict[int, dict] | N
+ 
+ 
+ def pin(gpu: int | str | None) -> int | None:
+-    """Render on nvidia-smi's GPU ``gpu`` (nothing changes for None or '')."""
+-    if gpu in (None, ""):
++    """Render on nvidia-smi's GPU ``gpu`` (nothing changes for None, '' or osmesa)."""
++    if os.environ.get("MUJOCO_GL", "").strip().lower() == "osmesa":
++        return None
++    if gpu is None or str(gpu).strip().lower() in ("", "osmesa", "none"):
+         return None
+     index = egl_index(int(gpu))
+     os.environ.pop("CUDA_VISIBLE_DEVICES", None)  # robosuite wants MUJOCO_EGL_DEVICE_ID listed in it when set
+diff --git a/harness/src/rua_harness/runtime/episode.py b/harness/src/rua_harness/runtime/episode.py
+index c2d5b3b..34fb45b 100644
+--- a/harness/src/rua_harness/runtime/episode.py
++++ b/harness/src/rua_harness/runtime/episode.py
+@@ -109,6 +109,15 @@ class Settings:
+     #: a file of cells to run instead of asking the model (see runtime/script.py); {task}, {seed} and
+     #: {layout} in the path are filled in per episode
+     script: str = ""
++    #: Bayesian-RUA (Phase 1/2): MDA / BED active verification + conjugate depth calibration + GP-UCB grasp offset BO
++    bayesian_rua: bool = False
++    bayesian_active_probe: bool = True
++    bayesian_max_probes: int = 3
++    bayesian_emit_state: bool = False
++    #: Controlled deterministic RGB-D / SAM3 perception stress-test parameters (0.0 = stock clean simulator)
++    depth_bias_m: float = 0.0
++    depth_noise_m: float = 0.0
++    sam3_drop_prob: float = 0.0
+ 
+     @classmethod
+     def from_config(cls, cfg: dict[str, Any]) -> "Settings":
+@@ -170,6 +179,8 @@ class Episode:
+         self.finish: dict[str, str] | None = None
+         self.errors: list[str] = []
+         self.used: dict[str, Any] = {}
++        self.bayesian = None
++        self.perturber = None
+ 
+     # -- the whole episode -----------------------------------------------------------------------
+     def run(self) -> None:
+@@ -186,6 +197,38 @@ class Episode:
+     def _setup(self) -> None:
+         session, s = self.session, self.s
+         session.open(s, self.rec, self._attach)
++        host = getattr(session, "host", None)
++        if s.bayesian_rua:
++            from ..bayesian import BayesianMDAController
++            self.bayesian = BayesianMDAController(
++                active_probe=s.bayesian_active_probe,
++                max_active_probes=s.bayesian_max_probes,
++                emit_state=s.bayesian_emit_state,
++                log=self.rec.event,
++            )
++            if host is not None:
++                host.depth_calibrator = self.bayesian.calibrator
++        if abs(s.depth_bias_m) > 1e-9 or s.depth_noise_m > 1e-9 or s.sam3_drop_prob > 1e-9:
++            from ..bayesian import PerceptionPerturber
++            self.perturber = PerceptionPerturber(
++                depth_bias_m=s.depth_bias_m,
++                depth_noise_m=s.depth_noise_m,
++                sam3_drop_prob=s.sam3_drop_prob,
++                episode_seed=int(self.info.get("eval_seed", 0)),
++                task_name=str(self.info.get("task_name", "")),
++            )
++            if host is not None:
++                host.perturber = self.perturber
++                if getattr(host, "scene", None) is not None:
++                    host.scene.perturber = self.perturber
++        if host is not None and (self.bayesian is not None or self.perturber is not None):
++            if hasattr(host, "invalidate_views"):
++                host.invalidate_views()
++        if host is not None and self.bayesian is not None:
++            try:
++                self.bayesian.initial_calibrate(host)
++            except Exception as exc:  # noqa: BLE001
++                self.rec.event({"kind": "bayesian_init_error", "error": f"{type(exc).__name__}: {exc}"})
+         self.t_agent = time.monotonic()
+         self.open_s = round(self.t_agent - self.t0, 1)
+         self.deadline = self.t_agent + session.deadline_budgets * s.budget_s
+@@ -360,6 +403,20 @@ class Episode:
+         text += "\n— " + " · ".join(x for x in status if x)
+         if result.stopped or session.over:
+             text += "\n" + self._over_text()
++        elif self.bayesian is not None:
++            try:
++                bayes_note = self.bayesian.post_cell(
++                    turn=self.turns,
++                    calls=result.calls,
++                    output=result.output,
++                    error=result.error,
++                    host=getattr(session, "host", None),
++                    attach_fn=self._attach,
++                )
++                if bayes_note:
++                    text += "\n" + bayes_note
++            except Exception as exc:  # noqa: BLE001 - never crash an episode on diagnostic hook
++                self.rec.event({"kind": "bayesian_error", "error": f"{type(exc).__name__}: {exc}"})
+         self.rec.cell(number, code, {"output": result.output, "error": result.error, "stopped": result.stopped,
+                                      "restarted": result.restarted, "seconds": round(result.elapsed, 2),
+                                      "calls": result.calls, "step_before": before, "step_after": after,
+@@ -412,6 +469,7 @@ class Episode:
+             "gateway_lost_s": round(self._lost_seconds(), 1),
+             "settings": self._settings_record(), "card": self.used,
+             "errors": self.session.errors + self.errors, "rua_harness": __version__,
++            **({"bayesian": self.bayesian.summary()} if self.bayesian is not None else {}),
+             **self.session.report(self.finish),
+         }
+         try:
+diff --git a/harness/src/rua_harness/vision/rgbd.py b/harness/src/rua_harness/vision/rgbd.py
+index b4fe50e..e0cb8d2 100644
+--- a/harness/src/rua_harness/vision/rgbd.py
++++ b/harness/src/rua_harness/vision/rgbd.py
+@@ -112,6 +112,7 @@ class DepthView:
+     robot: np.ndarray  # bool (H, W): the robot's own pixels
+     step: int = 0
+     frame_id: str = ""  # the pictures' own name, from a robot that names its frames (the real one)
++    raw_depth: np.ndarray | None = None  # uncalibrated sensor depth before BayesianDepthCalibrator
+ 
+     def valid(self) -> np.ndarray:
+         d = self.depth
+@@ -168,6 +169,27 @@ class DepthView:
+             ok &= np.abs(d - self.depth[yi, xi]) < 0.02
+         return float(np.median(d[ok]))
+ 
++    def raw_depth_at(self, xy, *, robot_too: bool = False) -> float | None:
++        """Depth (m) at a pixel from the raw (uncalibrated) sensor depth map when available."""
++        if self.raw_depth is None:
++            return self.depth_at(xy, robot_too=robot_too)
++        raw = self.raw_depth
++        h, w = raw.shape
++        xi, yi = int(round(float(xy[0]))), int(round(float(xy[1])))
++        if not (0 <= xi < w and 0 <= yi < h):
++            return None
++        r = WINDOW // 2
++        rows, cols = slice(max(0, yi - r), min(h, yi + r + 1)), slice(max(0, xi - r), min(w, xi + r + 1))
++        d = raw[rows, cols]
++        ok = np.isfinite(d) & (d > NEAR) & (d < FAR)
++        if not (robot_too or self.robot[yi, xi]):
++            ok &= ~self.robot[rows, cols]
++        if not np.count_nonzero(ok):
++            return None
++        if ok[yi - rows.start, xi - cols.start]:
++            ok &= np.abs(d - raw[yi, xi]) < 0.02
++        return float(np.median(d[ok]))
++
+ 
+ @dataclass
+ class _Record:
+@@ -218,6 +240,7 @@ class DepthScene:
+         self.hands: dict[str, Callable[[], np.ndarray]] = {}
+         self.next_mask = 1
+         self.next_thing = 1
++        self.perturber = None
+         self._pool = ThreadPoolExecutor(max_workers=len(self.cams), thread_name_prefix="sam3")
+ 
+     def bind(self, get_views: Callable[..., dict[str, DepthView]],
+@@ -258,6 +281,9 @@ class DepthScene:
+             raise Refused(f"the SAM3 service is not answering right now ({exc}); try again in a moment") from None
+         except Sam3Error as exc:
+             raise Refused(f"SAM3 refused the request: {exc}") from None
++        if self.perturber is not None:
++            prompt_key = str(prompt.get("text") or prompt.get("points") or prompt.get("box") or "")
++            found = self.perturber.filter_sam3_segments(found, cam=view.cam, step=view.step, prompt_key=prompt_key)
+         self.log({"kind": "sam3", "cam": view.cam, "prompt": {k: v for k, v in prompt.items() if v is not None},
+                   "found": len(found), "s": round(time.monotonic() - t0, 3)})
+         return found

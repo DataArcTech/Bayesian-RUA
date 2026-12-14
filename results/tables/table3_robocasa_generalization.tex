@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Cross-benchmark zero-shot generalization on RoboCasa 365 (\texttt{pretrain50} official test split seeds 20--22, 8 diverse \texttt{atomic\_seen} kitchen tasks, 3-camera \texttt{PandaOmron} mobile manipulator, zero-skill \texttt{Fast-RUA-9B}). Without any RoboCasa-specific tuning, Step-0 wide-baseline (\texttt{left}$\leftrightarrow$\texttt{right}) Bayesian mixture calibration achieves sub-1.5\,mm MAE across 48/48 unseen kitchen episodes and preserves pick-and-place robustness (\texttt{PickPlaceCounterToStove}: $33.3\% \to 66.7\%$ under $+6.0$\,cm drift).}
+\label{tab:robocasa_gen}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Regime} & \textbf{Pairs} & \textbf{Calib Rate} & \textbf{Est.\ Mean (cm)} & \textbf{Bias MAE (cm)} & \textbf{Fast-RUA (\%)} & \textbf{Bayesian-RUA (\%)} & \textbf{Mean Probes} \\
+\midrule
+Clean (0.0\,cm) & 24 & 24/24 (100\%) & -0.01 & \textbf{0.07} & 12.5 & 8.3 & 0.21 \\
+Hard-Drift (+6.0\,cm) & 24 & 24/24 (100\%) & +5.95 & \textbf{0.13} & 8.3 & 8.3 & 0.33 \\
+\bottomrule
+\end{tabular}
+\end{table}

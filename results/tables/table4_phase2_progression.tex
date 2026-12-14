@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{Phase~1 (zero-training Bayesian filtering) vs.\ Phase~2 (Bayesian Advantage-Weighted Regression with native \texttt{[BayesState]} telemetry and exact reference KL anchor) on held-out LIBERO-PRO evaluation seeds (\texttt{0,1,2}; training rollouts strictly restricted to disjoint seeds \texttt{10,11,12}). Bold indicates best SR per backbone and regime; $p$ is exact two-sided McNemar test of Phase~2 vs.\ Baseline.}
+\label{tab:phase2_progression}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Model} & \textbf{Regime} & \textbf{Pairs} & \textbf{Baseline (\%)} & \textbf{Phase 1 (\%)} & \textbf{Phase 2 (\%)} & \textbf{$\Delta$P2 vs Base} & \textbf{W / L} & \textbf{McNemar $p$} & \textbf{Turns (B$\to$P2)} \\
+\midrule
+4B & Clean (0.0\,cm) & 48 & 58.3$\pm$7.2 & 58.3$\pm$3.6 & \textbf{70.8}$\pm$7.2 & \textbf{+12.5} & 7 / 1 & 0.070 & 11.7$\to$10.8 \\
+4B & Noisy (+3.5\,cm) & 48 & 45.8$\pm$9.6 & 54.2$\pm$9.6 & \textbf{68.8}$\pm$6.2 & \textbf{+22.9} & 13 / 2 & \textbf{0.0074} & 13.2$\to$10.3 \\
+4B & Hard-Drift (+6.0\,cm) & 24 & 25.0$\pm$12.5 & 66.7$\pm$19.1 & \textbf{70.8}$\pm$7.2 & \textbf{+45.8} & 11 / 0 & \textbf{0.0010} & 14.5$\to$10.8 \\
+4B & \textit{Degraded (Pooled)} & 72 & 38.9 & 58.3 & \textbf{69.4} & \textbf{+30.6} & 24 / 2 & $<0.001$ & -- \\
+\midrule
+9B & Clean (0.0\,cm) & 48 & 68.8$\pm$0.0 & 68.8$\pm$0.0 & \textbf{72.9}$\pm$3.6 & \textbf{+4.2} & 2 / 0 & 0.500 & 10.1$\to$10.3 \\
+9B & Noisy (+3.5\,cm) & 48 & 58.3$\pm$3.6 & 52.1$\pm$7.2 & 56.2$\pm$6.2 & -2.1 & 5 / 6 & 1.000 & 13.3$\to$11.1 \\
+9B & Hard-Drift (+6.0\,cm) & 24 & 54.2$\pm$19.1 & 62.5$\pm$0.0 & \textbf{66.7}$\pm$7.2 & \textbf{+12.5} & 6 / 3 & 0.508 & 13.4$\to$10.5 \\
+9B & \textit{Degraded (Pooled)} & 72 & 56.9 & 55.6 & \textbf{59.7} & \textbf{+2.8} & 11 / 9 & 0.824 & -- \\
+\midrule
+27B-RL & Clean (0.0\,cm) & 48 & 70.8$\pm$3.6 & 68.8$\pm$6.2 & \textbf{70.8}$\pm$3.6 & +0.0 & 0 / 0 & 1.000 & 10.6$\to$10.7 \\
+27B-RL & Noisy (+3.5\,cm) & 48 & 64.6$\pm$3.6 & 68.8$\pm$0.0 & \textbf{70.8}$\pm$7.2 & \textbf{+6.2} & 4 / 1 & 0.375 & 13.2$\to$11.1 \\
+27B-RL & Hard-Drift (+6.0\,cm) & 24 & 45.8$\pm$14.4 & 70.8$\pm$7.2 & \textbf{79.2}$\pm$7.2 & \textbf{+33.3} & 9 / 1 & \textbf{0.021} & 16.4$\to$10.4 \\
+27B-RL & \textit{Degraded (Pooled)} & 72 & 58.3 & 69.4 & \textbf{73.6} & \textbf{+15.3} & 13 / 2 & \textbf{0.0074} & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}

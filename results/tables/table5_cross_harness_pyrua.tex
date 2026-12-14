@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{RUA Harness (Open-Weight Stack)} & \textbf{Regime} & \textbf{Pairs} & \textbf{Base SR} & \textbf{+Bayes P1 SR} & \textbf{$\Delta$SR} & \textbf{W/L} & \textbf{Turns} & \textbf{Wall (s)} & \textbf{Bias MAE} \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{\textbf{PyRUA-Lean} (Stateful Python Cells)\\\footnotesize \texttt{PyRUA-Lean-Coder-v0.1-4B} + \texttt{Pi0.5} + \texttt{SAM3}}}
+ & Clean ($0.0\text{ cm}$) & 36 & 30.6\% & \textbf{41.7\%} & \textbf{+11.1 pp} & 5W/1L & 5.92 $\to$ 6.17 & 391.6 $\to$ 367.4 & 0.11 cm \\
+ & Noisy ($\pm 3.5\text{ cm}$) & 36 & 25.0\% & \textbf{33.3\%} & \textbf{+8.3 pp} & 6W/3L & 6.17 $\to$ \textbf{5.58} & 432.4 $\to$ \textbf{407.4} & 0.15 cm \\
+ & Hard-Drift ($\pm 6.0\text{ cm}$) & 36 & 22.2\% & \textbf{30.6\%} & \textbf{+8.3 pp} & 7W/4L & 6.44 $\to$ \textbf{5.58} & 443.9 $\to$ \textbf{405.5} & 0.14 cm \\
+ & \textit{All-Regime Pooled (4 Suites)} & \textit{108} & \textit{25.9\%} & \textbf{\textit{35.2\%}} & \textbf{\textit{+9.3 pp}} & \textit{18W/8L} & \textit{6.18 $\to$ 5.78} & \textit{422.6 $\to$ 393.4} & \textit{0.13 cm} \\
+\cmidrule(lr){2-10}
+ & \textit{3D Pick-Place (\texttt{spatial}+\texttt{object})} & \textit{54} & \textit{44.4\%} & \textbf{\textit{64.8\%}} & \textbf{\textit{+20.4 pp$^*$}} & \textbf{\textit{17W/6L}} & \textit{5.83 $\to$ 5.39} & \textit{372.4 $\to$ 319.4} & \textit{0.13 cm} \\
+\midrule
+\multirow{2}{*}{\shortstack[l]{\textbf{Fast-RUA} (Tool-Calling 3D Harness)\\\footnotesize \texttt{Fast-RUA-4B-SFT} / \texttt{27B-RL} (Ref. P1)}}
+ & 4B Degraded Pooled & 72 & 38.9\% & \textbf{58.3\%} & \textbf{+19.4 pp} & 16W/2L & 17.5 $\to$ \textbf{13.9} & --- & 0.17 cm \\
+ & 27B-RL Degraded Pooled & 72 & 58.3\% & \textbf{69.4\%} & \textbf{+11.1 pp} & 11W/3L & 14.3 $\to$ \textbf{12.1} & 358.1 $\to$ \textbf{291.7} & 0.18 cm \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Cross-Harness Zero-Training Phase 1 Generalization.} Dropping the identical non-privileged Bayesian-RUA Phase 1 core (Step-0 1D mixture depth calibrator + high-confidence cross-view fallback) into the official \texttt{PyRUA-Lean} stateful Python-cell harness (100\% open-weight \texttt{PyRUA-Lean-Coder-v0.1-4B} + \texttt{RLinf-Pi05} + \texttt{SAM3}) yields consistent success-rate and efficiency gains across all three regimes over 108 strictly paired LIBERO-PRO \texttt{\_swap} trials (216 episodes, 3 seeds, 0 errors), with 108/108 (100\%) calibration convergence and $0.13\text{ cm}$ bidirectional MAE. On 3D-perception pick-and-place suites (\texttt{spatial\_swap} + \texttt{object\_swap}), Bayesian-RUA improves SR by $+20.4\text{ pp}$ ($^*$exact two-sided McNemar $p=0.0347$).}
+\label{tab:cross_harness_pyrua}
+\end{table*}

@@ -1,0 +1,15 @@
+Bayesian-RUA
+Copyright 2026 Bayesian-RUA Authors
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository adapts and builds upon components from:
+- Fast-RUA (Copyright 2026 RobotEra Team), licensed under the Apache License 2.0.
+  The Bayesian-RUA core (`bayesian_rua/mda.py`, camera geometry and lightweight view
+  utilities), the Fast-RUA harness patch, training/evaluation scripts, and reported
+  experimental artifacts are adapted from or derived from Fast-RUA under Apache 2.0.
+- PyRUA-Lean (Copyright 2026 PyRUA-Lean Contributors), licensed under the Apache
+  License 2.0. The cross-harness adapter under `adapters/pyrua_lean/` is derived from
+  the official PyRUA-Lean host interface and evaluation scripts.
+- PyTorch, FastAPI, OpenCV, NumPy, Pillow and Hugging Face Transformers are used as
+  runtime dependencies and remain under their respective licenses.

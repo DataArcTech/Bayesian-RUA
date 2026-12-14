@@ -1,0 +1,987 @@
+{
+  "4b_v3": {
+    "clean": {
+      "regime": "clean",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 58.33,
+      "baseline_std": 7.22,
+      "bayesian_sr": 58.33,
+      "bayesian_std": 3.61,
+      "delta_pp": 0.0,
+      "both_pass": 27,
+      "bayes_win": 1,
+      "base_win": 1,
+      "both_fail": 19,
+      "mcnemar_p": 1.0,
+      "base_turns": 11.73,
+      "bayes_turns": 11.33,
+      "base_steps": 246.7,
+      "bayes_steps": 270.2,
+      "base_time_s": 131.5,
+      "bayes_time_s": 132.9,
+      "mean_probes": 0.6,
+      "bias_mean_cm": 0.07,
+      "bias_mae_cm": 0.12,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        50.0,
+        62.5,
+        62.5
+      ],
+      "seed_sr_bayesian": [
+        56.25,
+        56.25,
+        62.5
+      ]
+    },
+    "noisy": {
+      "regime": "noisy",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 45.83,
+      "baseline_std": 9.55,
+      "bayesian_sr": 54.17,
+      "bayesian_std": 9.55,
+      "delta_pp": 8.33,
+      "both_pass": 19,
+      "bayes_win": 7,
+      "base_win": 3,
+      "both_fail": 19,
+      "mcnemar_p": 0.3438,
+      "base_turns": 13.21,
+      "bayes_turns": 11.44,
+      "base_steps": 265.0,
+      "bayes_steps": 262.6,
+      "base_time_s": 148.2,
+      "bayes_time_s": 133.7,
+      "mean_probes": 0.83,
+      "bias_mean_cm": 3.6,
+      "bias_mae_cm": 0.2,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        37.5,
+        56.25,
+        43.75
+      ],
+      "seed_sr_bayesian": [
+        43.75,
+        56.25,
+        62.5
+      ]
+    },
+    "hard_drift": {
+      "regime": "hard_drift",
+      "n_pairs": 24,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 25.0,
+      "baseline_std": 12.5,
+      "bayesian_sr": 66.67,
+      "bayesian_std": 19.09,
+      "delta_pp": 41.67,
+      "both_pass": 5,
+      "bayes_win": 11,
+      "base_win": 1,
+      "both_fail": 7,
+      "mcnemar_p": 0.0063,
+      "base_turns": 14.5,
+      "bayes_turns": 10.04,
+      "base_steps": 303.8,
+      "bayes_steps": 267.0,
+      "base_time_s": 161.8,
+      "bayes_time_s": 117.7,
+      "mean_probes": 0.96,
+      "bias_mean_cm": 6.15,
+      "bias_mae_cm": 0.21,
+      "bias_n": 24,
+      "seed_sr_baseline": [
+        12.5,
+        37.5,
+        25.0
+      ],
+      "seed_sr_bayesian": [
+        50.0,
+        87.5,
+        62.5
+      ]
+    },
+    "degraded_pooled": {
+      "n_pairs": 72,
+      "baseline_sr": 38.89,
+      "bayesian_sr": 58.33,
+      "delta_pp": 19.44,
+      "bayes_win": 18,
+      "base_win": 4,
+      "mcnemar_p": 0.0043
+    }
+  },
+  "4b_phase2": {
+    "clean": {
+      "regime": "clean",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 58.33,
+      "baseline_std": 7.22,
+      "bayesian_sr": 70.83,
+      "bayesian_std": 7.22,
+      "delta_pp": 12.5,
+      "both_pass": 27,
+      "bayes_win": 7,
+      "base_win": 1,
+      "both_fail": 13,
+      "mcnemar_p": 0.0703,
+      "base_turns": 11.73,
+      "bayes_turns": 10.75,
+      "base_steps": 246.7,
+      "bayes_steps": 230.0,
+      "base_time_s": 131.5,
+      "bayes_time_s": 124.1,
+      "mean_probes": 0.08,
+      "bias_mean_cm": 0.05,
+      "bias_mae_cm": 0.1,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        50.0,
+        62.5,
+        62.5
+      ],
+      "seed_sr_bayesian": [
+        75.0,
+        62.5,
+        75.0
+      ]
+    },
+    "noisy": {
+      "regime": "noisy",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 45.83,
+      "baseline_std": 9.55,
+      "bayesian_sr": 68.75,
+      "bayesian_std": 6.25,
+      "delta_pp": 22.92,
+      "both_pass": 20,
+      "bayes_win": 13,
+      "base_win": 2,
+      "both_fail": 13,
+      "mcnemar_p": 0.0074,
+      "base_turns": 13.21,
+      "bayes_turns": 10.29,
+      "base_steps": 265.0,
+      "bayes_steps": 233.0,
+      "base_time_s": 148.2,
+      "bayes_time_s": 140.5,
+      "mean_probes": 0.21,
+      "bias_mean_cm": 3.56,
+      "bias_mae_cm": 0.15,
+      "bias_n": 47,
+      "seed_sr_baseline": [
+        37.5,
+        56.25,
+        43.75
+      ],
+      "seed_sr_bayesian": [
+        75.0,
+        68.75,
+        62.5
+      ]
+    },
+    "hard_drift": {
+      "regime": "hard_drift",
+      "n_pairs": 24,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 25.0,
+      "baseline_std": 12.5,
+      "bayesian_sr": 70.83,
+      "bayesian_std": 7.22,
+      "delta_pp": 45.83,
+      "both_pass": 6,
+      "bayes_win": 11,
+      "base_win": 0,
+      "both_fail": 7,
+      "mcnemar_p": 0.001,
+      "base_turns": 14.5,
+      "bayes_turns": 10.79,
+      "base_steps": 303.8,
+      "bayes_steps": 217.7,
+      "base_time_s": 161.8,
+      "bayes_time_s": 122.6,
+      "mean_probes": 0.12,
+      "bias_mean_cm": 6.1,
+      "bias_mae_cm": 0.19,
+      "bias_n": 24,
+      "seed_sr_baseline": [
+        12.5,
+        37.5,
+        25.0
+      ],
+      "seed_sr_bayesian": [
+        75.0,
+        62.5,
+        75.0
+      ]
+    },
+    "degraded_pooled": {
+      "n_pairs": 72,
+      "baseline_sr": 38.89,
+      "bayesian_sr": 69.44,
+      "delta_pp": 30.56,
+      "bayes_win": 24,
+      "base_win": 2,
+      "mcnemar_p": 0.0
+    }
+  },
+  "9b_v3": {
+    "clean": {
+      "regime": "clean",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 68.75,
+      "baseline_std": 0.0,
+      "bayesian_sr": 60.42,
+      "bayesian_std": 9.55,
+      "delta_pp": -8.33,
+      "both_pass": 28,
+      "bayes_win": 1,
+      "base_win": 5,
+      "both_fail": 14,
+      "mcnemar_p": 0.2188,
+      "base_turns": 10.06,
+      "bayes_turns": 10.25,
+      "base_steps": 234.7,
+      "bayes_steps": 256.5,
+      "base_time_s": 122.2,
+      "bayes_time_s": 134.2,
+      "mean_probes": 0.6,
+      "bias_mean_cm": 0.04,
+      "bias_mae_cm": 0.1,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        68.75,
+        68.75,
+        68.75
+      ],
+      "seed_sr_bayesian": [
+        50.0,
+        68.75,
+        62.5
+      ]
+    },
+    "noisy": {
+      "regime": "noisy",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 58.33,
+      "baseline_std": 3.61,
+      "bayesian_sr": 50.0,
+      "bayesian_std": 12.5,
+      "delta_pp": -8.33,
+      "both_pass": 20,
+      "bayes_win": 4,
+      "base_win": 8,
+      "both_fail": 16,
+      "mcnemar_p": 0.3877,
+      "base_turns": 13.31,
+      "bayes_turns": 13.33,
+      "base_steps": 244.9,
+      "bayes_steps": 260.8,
+      "base_time_s": 160.6,
+      "bayes_time_s": 168.0,
+      "mean_probes": 0.77,
+      "bias_mean_cm": 3.51,
+      "bias_mae_cm": 0.14,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        56.25,
+        56.25,
+        62.5
+      ],
+      "seed_sr_bayesian": [
+        37.5,
+        62.5,
+        50.0
+      ]
+    },
+    "hard_drift": {
+      "regime": "hard_drift",
+      "n_pairs": 24,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 54.17,
+      "baseline_std": 19.09,
+      "bayesian_sr": 50.0,
+      "bayesian_std": 12.5,
+      "delta_pp": -4.17,
+      "both_pass": 8,
+      "bayes_win": 4,
+      "base_win": 5,
+      "both_fail": 7,
+      "mcnemar_p": 1.0,
+      "base_turns": 13.38,
+      "bayes_turns": 11.12,
+      "base_steps": 257.1,
+      "bayes_steps": 282.2,
+      "base_time_s": 166.5,
+      "bayes_time_s": 140.0,
+      "mean_probes": 1.04,
+      "bias_mean_cm": 6.16,
+      "bias_mae_cm": 0.23,
+      "bias_n": 24,
+      "seed_sr_baseline": [
+        75.0,
+        50.0,
+        37.5
+      ],
+      "seed_sr_bayesian": [
+        37.5,
+        62.5,
+        50.0
+      ]
+    },
+    "degraded_pooled": {
+      "n_pairs": 72,
+      "baseline_sr": 56.94,
+      "bayesian_sr": 50.0,
+      "delta_pp": -6.94,
+      "bayes_win": 8,
+      "base_win": 13,
+      "mcnemar_p": 0.3833
+    }
+  },
+  "9b_v31": {
+    "clean": {
+      "regime": "clean",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 68.75,
+      "baseline_std": 0.0,
+      "bayesian_sr": 68.75,
+      "bayesian_std": 0.0,
+      "delta_pp": 0.0,
+      "both_pass": 33,
+      "bayes_win": 0,
+      "base_win": 0,
+      "both_fail": 15,
+      "mcnemar_p": 1.0,
+      "base_turns": 10.06,
+      "bayes_turns": 10.35,
+      "base_steps": 234.7,
+      "bayes_steps": 229.1,
+      "base_time_s": 122.2,
+      "bayes_time_s": 133.6,
+      "mean_probes": 0.06,
+      "bias_mean_cm": 0.06,
+      "bias_mae_cm": 0.12,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        68.75,
+        68.75,
+        68.75
+      ],
+      "seed_sr_bayesian": [
+        68.75,
+        68.75,
+        68.75
+      ]
+    },
+    "noisy": {
+      "regime": "noisy",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 58.33,
+      "baseline_std": 3.61,
+      "bayesian_sr": 52.08,
+      "bayesian_std": 7.22,
+      "delta_pp": -6.25,
+      "both_pass": 20,
+      "bayes_win": 5,
+      "base_win": 8,
+      "both_fail": 15,
+      "mcnemar_p": 0.5811,
+      "base_turns": 13.31,
+      "bayes_turns": 12.25,
+      "base_steps": 244.9,
+      "bayes_steps": 244.2,
+      "base_time_s": 160.6,
+      "bayes_time_s": 152.5,
+      "mean_probes": 0.21,
+      "bias_mean_cm": 3.51,
+      "bias_mae_cm": 0.13,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        56.25,
+        56.25,
+        62.5
+      ],
+      "seed_sr_bayesian": [
+        43.75,
+        56.25,
+        56.25
+      ]
+    },
+    "hard_drift": {
+      "regime": "hard_drift",
+      "n_pairs": 24,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 54.17,
+      "baseline_std": 19.09,
+      "bayesian_sr": 62.5,
+      "bayesian_std": 0.0,
+      "delta_pp": 8.33,
+      "both_pass": 11,
+      "bayes_win": 4,
+      "base_win": 2,
+      "both_fail": 7,
+      "mcnemar_p": 0.6875,
+      "base_turns": 13.38,
+      "bayes_turns": 10.62,
+      "base_steps": 257.1,
+      "bayes_steps": 250.1,
+      "base_time_s": 166.5,
+      "bayes_time_s": 130.9,
+      "mean_probes": 0.17,
+      "bias_mean_cm": 6.11,
+      "bias_mae_cm": 0.19,
+      "bias_n": 24,
+      "seed_sr_baseline": [
+        75.0,
+        50.0,
+        37.5
+      ],
+      "seed_sr_bayesian": [
+        62.5,
+        62.5,
+        62.5
+      ]
+    },
+    "degraded_pooled": {
+      "n_pairs": 72,
+      "baseline_sr": 56.94,
+      "bayesian_sr": 55.56,
+      "delta_pp": -1.39,
+      "bayes_win": 9,
+      "base_win": 10,
+      "mcnemar_p": 1.0
+    }
+  },
+  "9b_phase2": {
+    "clean": {
+      "regime": "clean",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 68.75,
+      "baseline_std": 0.0,
+      "bayesian_sr": 72.92,
+      "bayesian_std": 3.61,
+      "delta_pp": 4.17,
+      "both_pass": 33,
+      "bayes_win": 2,
+      "base_win": 0,
+      "both_fail": 13,
+      "mcnemar_p": 0.5,
+      "base_turns": 10.06,
+      "bayes_turns": 10.35,
+      "base_steps": 234.7,
+      "bayes_steps": 225.1,
+      "base_time_s": 122.2,
+      "bayes_time_s": 132.7,
+      "mean_probes": 0.06,
+      "bias_mean_cm": 0.05,
+      "bias_mae_cm": 0.11,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        68.75,
+        68.75,
+        68.75
+      ],
+      "seed_sr_bayesian": [
+        75.0,
+        68.75,
+        75.0
+      ]
+    },
+    "noisy": {
+      "regime": "noisy",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 58.33,
+      "baseline_std": 3.61,
+      "bayesian_sr": 56.25,
+      "bayesian_std": 6.25,
+      "delta_pp": -2.08,
+      "both_pass": 22,
+      "bayes_win": 5,
+      "base_win": 6,
+      "both_fail": 15,
+      "mcnemar_p": 1.0,
+      "base_turns": 13.31,
+      "bayes_turns": 11.1,
+      "base_steps": 244.9,
+      "bayes_steps": 257.8,
+      "base_time_s": 160.6,
+      "bayes_time_s": 136.6,
+      "mean_probes": 0.21,
+      "bias_mean_cm": 3.54,
+      "bias_mae_cm": 0.15,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        56.25,
+        56.25,
+        62.5
+      ],
+      "seed_sr_bayesian": [
+        50.0,
+        56.25,
+        62.5
+      ]
+    },
+    "hard_drift": {
+      "regime": "hard_drift",
+      "n_pairs": 24,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 54.17,
+      "baseline_std": 19.09,
+      "bayesian_sr": 66.67,
+      "bayesian_std": 7.22,
+      "delta_pp": 12.5,
+      "both_pass": 10,
+      "bayes_win": 6,
+      "base_win": 3,
+      "both_fail": 5,
+      "mcnemar_p": 0.5078,
+      "base_turns": 13.38,
+      "bayes_turns": 10.46,
+      "base_steps": 257.1,
+      "bayes_steps": 251.2,
+      "base_time_s": 166.5,
+      "bayes_time_s": 130.8,
+      "mean_probes": 0.12,
+      "bias_mean_cm": 6.07,
+      "bias_mae_cm": 0.14,
+      "bias_n": 24,
+      "seed_sr_baseline": [
+        75.0,
+        50.0,
+        37.5
+      ],
+      "seed_sr_bayesian": [
+        62.5,
+        62.5,
+        75.0
+      ]
+    },
+    "degraded_pooled": {
+      "n_pairs": 72,
+      "baseline_sr": 56.94,
+      "bayesian_sr": 59.72,
+      "delta_pp": 2.78,
+      "bayes_win": 11,
+      "base_win": 9,
+      "mcnemar_p": 0.8238
+    }
+  },
+  "27b_v31": {
+    "clean": {
+      "regime": "clean",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 70.83,
+      "baseline_std": 3.61,
+      "bayesian_sr": 68.75,
+      "bayesian_std": 6.25,
+      "delta_pp": -2.08,
+      "both_pass": 33,
+      "bayes_win": 0,
+      "base_win": 1,
+      "both_fail": 14,
+      "mcnemar_p": 1.0,
+      "base_turns": 10.6,
+      "bayes_turns": 10.23,
+      "base_steps": 230.5,
+      "bayes_steps": 233.1,
+      "base_time_s": 257.9,
+      "bayes_time_s": 247.9,
+      "mean_probes": 0.08,
+      "bias_mean_cm": 0.03,
+      "bias_mae_cm": 0.1,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        75.0,
+        68.75,
+        68.75
+      ],
+      "seed_sr_bayesian": [
+        75.0,
+        62.5,
+        68.75
+      ]
+    },
+    "noisy": {
+      "regime": "noisy",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 64.58,
+      "baseline_std": 3.61,
+      "bayesian_sr": 68.75,
+      "bayesian_std": 0.0,
+      "delta_pp": 4.17,
+      "both_pass": 29,
+      "bayes_win": 4,
+      "base_win": 2,
+      "both_fail": 13,
+      "mcnemar_p": 0.6875,
+      "base_turns": 13.15,
+      "bayes_turns": 10.83,
+      "base_steps": 251.9,
+      "bayes_steps": 233.8,
+      "base_time_s": 319.1,
+      "bayes_time_s": 263.2,
+      "mean_probes": 0.15,
+      "bias_mean_cm": 3.52,
+      "bias_mae_cm": 0.14,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        68.75,
+        62.5,
+        62.5
+      ],
+      "seed_sr_bayesian": [
+        68.75,
+        68.75,
+        68.75
+      ]
+    },
+    "hard_drift": {
+      "regime": "hard_drift",
+      "n_pairs": 24,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 45.83,
+      "baseline_std": 14.43,
+      "bayesian_sr": 70.83,
+      "bayesian_std": 7.22,
+      "delta_pp": 25.0,
+      "both_pass": 10,
+      "bayes_win": 7,
+      "base_win": 1,
+      "both_fail": 6,
+      "mcnemar_p": 0.0703,
+      "base_turns": 16.38,
+      "bayes_turns": 10.92,
+      "base_steps": 279.2,
+      "bayes_steps": 240.0,
+      "base_time_s": 395.5,
+      "bayes_time_s": 258.9,
+      "mean_probes": 0.04,
+      "bias_mean_cm": 6.11,
+      "bias_mae_cm": 0.16,
+      "bias_n": 24,
+      "seed_sr_baseline": [
+        37.5,
+        62.5,
+        37.5
+      ],
+      "seed_sr_bayesian": [
+        75.0,
+        62.5,
+        75.0
+      ]
+    },
+    "degraded_pooled": {
+      "n_pairs": 72,
+      "baseline_sr": 58.33,
+      "bayesian_sr": 69.44,
+      "delta_pp": 11.11,
+      "bayes_win": 11,
+      "base_win": 3,
+      "mcnemar_p": 0.0574
+    }
+  },
+  "27b_phase2": {
+    "clean": {
+      "regime": "clean",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 70.83,
+      "baseline_std": 3.61,
+      "bayesian_sr": 70.83,
+      "bayesian_std": 3.61,
+      "delta_pp": 0.0,
+      "both_pass": 34,
+      "bayes_win": 0,
+      "base_win": 0,
+      "both_fail": 14,
+      "mcnemar_p": 1.0,
+      "base_turns": 10.6,
+      "bayes_turns": 10.73,
+      "base_steps": 230.5,
+      "bayes_steps": 227.6,
+      "base_time_s": 257.9,
+      "bayes_time_s": 282.5,
+      "mean_probes": 0.08,
+      "bias_mean_cm": 0.06,
+      "bias_mae_cm": 0.13,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        75.0,
+        68.75,
+        68.75
+      ],
+      "seed_sr_bayesian": [
+        75.0,
+        68.75,
+        68.75
+      ]
+    },
+    "noisy": {
+      "regime": "noisy",
+      "n_pairs": 48,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 64.58,
+      "baseline_std": 3.61,
+      "bayesian_sr": 70.83,
+      "bayesian_std": 7.22,
+      "delta_pp": 6.25,
+      "both_pass": 30,
+      "bayes_win": 4,
+      "base_win": 1,
+      "both_fail": 13,
+      "mcnemar_p": 0.375,
+      "base_turns": 13.15,
+      "bayes_turns": 11.08,
+      "base_steps": 251.9,
+      "bayes_steps": 224.7,
+      "base_time_s": 319.1,
+      "bayes_time_s": 288.9,
+      "mean_probes": 0.15,
+      "bias_mean_cm": 3.54,
+      "bias_mae_cm": 0.15,
+      "bias_n": 48,
+      "seed_sr_baseline": [
+        68.75,
+        62.5,
+        62.5
+      ],
+      "seed_sr_bayesian": [
+        75.0,
+        62.5,
+        75.0
+      ]
+    },
+    "hard_drift": {
+      "regime": "hard_drift",
+      "n_pairs": 24,
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "baseline_sr": 45.83,
+      "baseline_std": 14.43,
+      "bayesian_sr": 79.17,
+      "bayesian_std": 7.22,
+      "delta_pp": 33.33,
+      "both_pass": 10,
+      "bayes_win": 9,
+      "base_win": 1,
+      "both_fail": 4,
+      "mcnemar_p": 0.0215,
+      "base_turns": 16.38,
+      "bayes_turns": 10.38,
+      "base_steps": 279.2,
+      "bayes_steps": 231.2,
+      "base_time_s": 395.5,
+      "bayes_time_s": 251.5,
+      "mean_probes": 0.12,
+      "bias_mean_cm": 6.1,
+      "bias_mae_cm": 0.15,
+      "bias_n": 24,
+      "seed_sr_baseline": [
+        37.5,
+        62.5,
+        37.5
+      ],
+      "seed_sr_bayesian": [
+        75.0,
+        75.0,
+        87.5
+      ]
+    },
+    "degraded_pooled": {
+      "n_pairs": 72,
+      "baseline_sr": 58.33,
+      "bayesian_sr": 73.61,
+      "delta_pp": 15.28,
+      "bayes_win": 13,
+      "base_win": 2,
+      "mcnemar_p": 0.0074
+    }
+  },
+  "robocasa_9b_v31": {
+    "clean": {
+      "regime": "clean",
+      "n_pairs": 24,
+      "seeds": [
+        20,
+        21,
+        22
+      ],
+      "baseline_sr": 12.5,
+      "baseline_std": 12.5,
+      "bayesian_sr": 8.33,
+      "bayesian_std": 7.22,
+      "delta_pp": -4.17,
+      "both_pass": 2,
+      "bayes_win": 0,
+      "base_win": 1,
+      "both_fail": 21,
+      "mcnemar_p": 1.0,
+      "base_turns": 23.79,
+      "bayes_turns": 24.08,
+      "base_steps": 578.7,
+      "bayes_steps": 570.8,
+      "base_time_s": 355.0,
+      "bayes_time_s": 361.8,
+      "mean_probes": 0.21,
+      "bias_mean_cm": -0.01,
+      "bias_mae_cm": 0.07,
+      "bias_n": 24,
+      "seed_sr_baseline": [
+        12.5,
+        0.0,
+        25.0
+      ],
+      "seed_sr_bayesian": [
+        12.5,
+        0.0,
+        12.5
+      ]
+    },
+    "hard_drift": {
+      "regime": "hard_drift",
+      "n_pairs": 24,
+      "seeds": [
+        20,
+        21,
+        22
+      ],
+      "baseline_sr": 8.33,
+      "baseline_std": 7.22,
+      "bayesian_sr": 8.33,
+      "bayesian_std": 7.22,
+      "delta_pp": 0.0,
+      "both_pass": 1,
+      "bayes_win": 1,
+      "base_win": 1,
+      "both_fail": 21,
+      "mcnemar_p": 1.0,
+      "base_turns": 21.58,
+      "bayes_turns": 22.58,
+      "base_steps": 631.4,
+      "bayes_steps": 625.7,
+      "base_time_s": 336.0,
+      "bayes_time_s": 348.9,
+      "mean_probes": 0.33,
+      "bias_mean_cm": 5.95,
+      "bias_mae_cm": 0.13,
+      "bias_n": 24,
+      "seed_sr_baseline": [
+        0.0,
+        12.5,
+        12.5
+      ],
+      "seed_sr_bayesian": [
+        0.0,
+        12.5,
+        12.5
+      ]
+    },
+    "degraded_pooled": {
+      "n_pairs": 24,
+      "baseline_sr": 8.33,
+      "bayesian_sr": 8.33,
+      "delta_pp": 0.0,
+      "bayes_win": 1,
+      "base_win": 1,
+      "mcnemar_p": 1.0
+    }
+  }
+}

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayesian-rua"
+version = "1.0.0"
+description = "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Bayesian-RUA Authors" }]
+keywords = [
+    "robot-use-agents",
+    "bayesian-inference",
+    "epistemic-uncertainty",
+    "active-perception",
+    "vision-language-action",
+]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "numpy",
+    "opencv-python",
+    "pillow",
+    "torch",
+]
+
+[tool.setuptools.packages.find]
+include = ["bayesian_rua*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,182 @@
+{
+  "clean": {
+    "pairs": 36,
+    "errors": 0,
+    "base_ok": 11,
+    "base_sr": 30.56,
+    "base_turns": 5.92,
+    "base_steps": 553.7,
+    "base_wall_s": 391.6,
+    "bayes_ok": 15,
+    "bayes_sr": 41.67,
+    "bayes_turns": 6.17,
+    "bayes_steps": 528.6,
+    "bayes_wall_s": 367.4,
+    "wins": 5,
+    "losses": 1,
+    "delta_pp": 11.11,
+    "mcnemar_p": 0.2188,
+    "calib_rate": "36/36",
+    "bias_mae_cm": 0.112,
+    "pos_mae_cm": null,
+    "neg_mae_cm": null,
+    "by_suite": {
+      "libero_10_swap": {
+        "base": "0/9",
+        "bayes": "0/9"
+      },
+      "libero_goal_swap": {
+        "base": "2/9",
+        "bayes": "2/9"
+      },
+      "libero_object_swap": {
+        "base": "5/9",
+        "bayes": "7/9"
+      },
+      "libero_spatial_swap": {
+        "base": "4/9",
+        "bayes": "6/9"
+      }
+    }
+  },
+  "noisy_signed": {
+    "pairs": 36,
+    "errors": 0,
+    "base_ok": 9,
+    "base_sr": 25.0,
+    "base_turns": 6.17,
+    "base_steps": 676.8,
+    "base_wall_s": 432.4,
+    "bayes_ok": 12,
+    "bayes_sr": 33.33,
+    "bayes_turns": 5.58,
+    "bayes_steps": 582.3,
+    "bayes_wall_s": 407.4,
+    "wins": 6,
+    "losses": 3,
+    "delta_pp": 8.33,
+    "mcnemar_p": 0.5078,
+    "calib_rate": "36/36",
+    "bias_mae_cm": 0.145,
+    "pos_mae_cm": 0.123,
+    "neg_mae_cm": 0.173,
+    "by_suite": {
+      "libero_10_swap": {
+        "base": "0/9",
+        "bayes": "0/9"
+      },
+      "libero_goal_swap": {
+        "base": "1/9",
+        "bayes": "0/9"
+      },
+      "libero_object_swap": {
+        "base": "3/9",
+        "bayes": "5/9"
+      },
+      "libero_spatial_swap": {
+        "base": "5/9",
+        "bayes": "7/9"
+      }
+    }
+  },
+  "hard_drift_signed": {
+    "pairs": 36,
+    "errors": 0,
+    "base_ok": 8,
+    "base_sr": 22.22,
+    "base_turns": 6.44,
+    "base_steps": 568.4,
+    "base_wall_s": 443.9,
+    "bayes_ok": 11,
+    "bayes_sr": 30.56,
+    "bayes_turns": 5.58,
+    "bayes_steps": 561.3,
+    "bayes_wall_s": 405.5,
+    "wins": 7,
+    "losses": 4,
+    "delta_pp": 8.33,
+    "mcnemar_p": 0.5488,
+    "calib_rate": "36/36",
+    "bias_mae_cm": 0.143,
+    "pos_mae_cm": 0.133,
+    "neg_mae_cm": 0.155,
+    "by_suite": {
+      "libero_10_swap": {
+        "base": "0/9",
+        "bayes": "0/9"
+      },
+      "libero_goal_swap": {
+        "base": "1/9",
+        "bayes": "1/9"
+      },
+      "libero_object_swap": {
+        "base": "3/9",
+        "bayes": "5/9"
+      },
+      "libero_spatial_swap": {
+        "base": "4/9",
+        "bayes": "5/9"
+      }
+    }
+  },
+  "degraded_pooled_all": {
+    "pairs": 72,
+    "base_ok": 17,
+    "base_sr": 23.61,
+    "bayes_ok": 23,
+    "bayes_sr": 31.94,
+    "wins": 13,
+    "losses": 7,
+    "delta_pp": 8.33,
+    "mcnemar_p": 0.2632,
+    "base_turns": 6.31,
+    "bayes_turns": 5.58,
+    "base_wall_s": 438.2,
+    "bayes_wall_s": 406.5
+  },
+  "degraded_pooled_pick_place": {
+    "pairs": 36,
+    "base_ok": 15,
+    "base_sr": 41.67,
+    "bayes_ok": 22,
+    "bayes_sr": 61.11,
+    "wins": 12,
+    "losses": 5,
+    "delta_pp": 19.44,
+    "mcnemar_p": 0.1435,
+    "base_turns": 6.14,
+    "bayes_turns": 5.67,
+    "base_wall_s": 399.9,
+    "bayes_wall_s": 335.9
+  },
+  "all_108_pairs": {
+    "pairs": 108,
+    "base_ok": 28,
+    "base_sr": 25.93,
+    "bayes_ok": 38,
+    "bayes_sr": 35.19,
+    "wins": 18,
+    "losses": 8,
+    "delta_pp": 9.26,
+    "mcnemar_p": 0.0755,
+    "base_turns": 6.18,
+    "bayes_turns": 5.78,
+    "base_wall_s": 422.6,
+    "bayes_wall_s": 393.4
+  },
+  "all_pick_place_54_pairs": {
+    "pairs": 54,
+    "base_ok": 24,
+    "base_sr": 44.44,
+    "bayes_ok": 35,
+    "bayes_sr": 64.81,
+    "wins": 17,
+    "losses": 6,
+    "delta_pp": 20.37,
+    "mcnemar_p": 0.0347,
+    "base_turns": 5.83,
+    "bayes_turns": 5.39,
+    "base_wall_s": 372.4,
+    "bayes_wall_s": 319.4
+  }
+}
