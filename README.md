@@ -217,6 +217,25 @@ available under [`results/`](results/) and [`assets/figures/`](assets/figures/).
 
 ---
 
+## 📦 Phase-2 Training Data (Open)
+
+The two offline B-AWR datasets used to train all Phase 2 checkpoints are included in this
+repository under [`data/phase2/`](data/phase2/) (≈211 MB; full schema, weighting rules and
+recipes in [`data/phase2/README.md`](data/phase2/README.md)):
+
+| Dataset | Source rollouts | Used to train | Rows (train / val) | Images |
+|---|---|---|---:|---:|
+| [`bawr_9b_teacher`](data/phase2/bawr_9b_teacher/) | `Fast-RUA-9B-SFT` + Phase 1, 133 successful episodes (seeds 10–12) | 4B & 9B Phase 2 | 1,027 / 79 | 978 |
+| [`bawr_27b_rl`](data/phase2/bawr_27b_rl/) | `Fast-RUA-27B-RL` + Phase 1, 142 successful episodes (seeds 10–12) | 27B-RL Phase 2 | 1,110 / 89 | 1,119 |
+
+All turns come from LIBERO-PRO simulation on training seeds `10, 11, 12` (held-out evaluation
+seeds `0, 1, 2` are strictly excluded), covering the `clean / noisy / neg_drift / hard_drift`
+perception regimes. Each row carries the multimodal Fast-RUA decision transcript plus B-AWR
+metadata (`weight`, `is_neg`, `regime`, `advantage`, `reward`). SHA-256 checksums are in
+[`data/phase2/SHA256SUMS`](data/phase2/SHA256SUMS).
+
+---
+
 ## 📁 Repository Structure
 
 ```text
@@ -252,10 +271,14 @@ Bayesian-RUA/
 ├── assets/
 │   ├── gifs/                       # 3 side-by-side Fast-RUA vs. Bayesian-RUA comparison GIFs
 │   └── figures/                    # fig2–fig5 quantitative PNG figures
-└── results/
-    ├── tables/                     # table1–table5 LaTeX summaries
-    └── data/                       # stats_summary.json, pyrua_3seed_v2_summary.json,
-                                    #   robocasa_9b_core8_summary.json
+├── results/
+│   ├── tables/                     # table1–table5 LaTeX summaries
+│   └── data/                       # stats_summary.json, pyrua_3seed_v2_summary.json,
+│                                   #   robocasa_9b_core8_summary.json
+└── data/
+    └── phase2/                     # Open Phase-2 B-AWR training datasets (README + SHA256SUMS)
+        ├── bawr_9b_teacher/        #   9B Phase 1 teacher rollouts → 4B & 9B Phase 2
+        └── bawr_27b_rl/            #   27B-RL Phase 1 own-policy rollouts → 27B-RL Phase 2
 ```
 
 ---
@@ -338,6 +361,9 @@ python adapters/pyrua_lean/eval_bayesian_pyrua.py \
 ```
 
 ### 5. Stage 2 — KL-Anchored B-AWR Post-Training
+
+Ready-to-use exported datasets are shipped in [`data/phase2/`](data/phase2/) (`bawr_9b_teacher/`
+for 4B/9B, `bawr_27b_rl/` for 27B-RL) — pass them directly to step 2 via `--data-dir`.
 
 ```bash
 # 1) Export Phase-1 rollouts from disjoint training seeds (10, 11, 12) into a B-AWR dataset.

@@ -1,0 +1,31 @@
+{
+  "total_episodes_scanned": 192,
+  "successful_episodes_exported": 133,
+  "train_episodes": 122,
+  "val_episodes": 11,
+  "train_pos_turns": 999,
+  "train_neg_loop_turns": 28,
+  "train_total_turns": 1027,
+  "val_turns": 79,
+  "unique_images": 1519,
+  "forbidden_eval_seeds": [
+    0,
+    1,
+    2
+  ],
+  "regime_counts": {
+    "pos_ep_clean": 34,
+    "pos_ep_hard_drift": 34,
+    "pos_ep_neg_drift": 32,
+    "pos_ep_noisy": 33,
+    "pos_turns_clean": 281,
+    "pos_turns_hard_drift": 274,
+    "pos_turns_neg_drift": 257,
+    "pos_turns_noisy": 266
+  },
+  "export_stats": {
+    "exported_episodes": 192,
+    "exported_rows": 2021,
+    "skipped_action_error": 20
+  }
+}

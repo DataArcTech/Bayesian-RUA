@@ -1,0 +1,32 @@
+{
+  "total_episodes_scanned": 190,
+  "successful_episodes_exported": 142,
+  "train_episodes": 131,
+  "val_episodes": 11,
+  "train_pos_turns": 1077,
+  "train_neg_loop_turns": 33,
+  "train_total_turns": 1110,
+  "val_turns": 89,
+  "unique_images": 1506,
+  "forbidden_eval_seeds": [
+    0,
+    1,
+    2
+  ],
+  "regime_counts": {
+    "pos_ep_clean": 35,
+    "pos_ep_hard_drift": 35,
+    "pos_ep_neg_drift": 37,
+    "pos_ep_noisy": 35,
+    "pos_turns_clean": 279,
+    "pos_turns_hard_drift": 295,
+    "pos_turns_neg_drift": 308,
+    "pos_turns_noisy": 284
+  },
+  "export_stats": {
+    "exported_episodes": 190,
+    "exported_rows": 1998,
+    "skipped_action_error": 21,
+    "skipped_non_python_tool": 2
+  }
+}

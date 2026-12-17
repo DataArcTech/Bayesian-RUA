@@ -1,0 +1,48 @@
+{
+  "dataset": "bawr_27b_rl",
+  "files": {
+    "train.jsonl": 40449050,
+    "val.jsonl": 3200454
+  },
+  "referenced_images": 1119,
+  "rows": {
+    "train": 1110,
+    "val": 89
+  },
+  "train_detail": {
+    "episodes": 155,
+    "negative_loop_turns": 33,
+    "positive_turns": 1077,
+    "regimes": {
+      "clean": 291,
+      "hard_drift": 251,
+      "neg_drift": 290,
+      "noisy": 278
+    },
+    "rows": 1110,
+    "seeds": {
+      "10": 361,
+      "11": 387,
+      "12": 362
+    },
+    "tasks": 16
+  },
+  "unreferenced_images_pruned": 387,
+  "val_detail": {
+    "episodes": 11,
+    "negative_loop_turns": 0,
+    "positive_turns": 89,
+    "regimes": {
+      "hard_drift": 47,
+      "neg_drift": 26,
+      "noisy": 16
+    },
+    "rows": 89,
+    "seeds": {
+      "10": 28,
+      "11": 18,
+      "12": 43
+    },
+    "tasks": 8
+  }
+}

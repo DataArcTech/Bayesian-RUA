@@ -1,0 +1,49 @@
+{
+  "dataset": "bawr_9b_teacher",
+  "files": {
+    "train.jsonl": 37437759,
+    "val.jsonl": 2792731
+  },
+  "referenced_images": 978,
+  "rows": {
+    "train": 1027,
+    "val": 79
+  },
+  "train_detail": {
+    "episodes": 142,
+    "negative_loop_turns": 28,
+    "positive_turns": 999,
+    "regimes": {
+      "clean": 250,
+      "hard_drift": 268,
+      "neg_drift": 249,
+      "noisy": 260
+    },
+    "rows": 1027,
+    "seeds": {
+      "10": 342,
+      "11": 340,
+      "12": 345
+    },
+    "tasks": 15
+  },
+  "unreferenced_images_pruned": 541,
+  "val_detail": {
+    "episodes": 11,
+    "negative_loop_turns": 0,
+    "positive_turns": 79,
+    "regimes": {
+      "clean": 35,
+      "hard_drift": 12,
+      "neg_drift": 17,
+      "noisy": 15
+    },
+    "rows": 79,
+    "seeds": {
+      "10": 6,
+      "11": 35,
+      "12": 38
+    },
+    "tasks": 8
+  }
+}
