@@ -79,7 +79,11 @@ def find_result_path(run_root: Path, regime: str, method: str, task: str, seed: 
     base = run_root / regime / method
     if not base.exists():
         return None
-    matches = sorted(base.glob(f"{task}_s{seed}*/result.json"))
+    prefix = f"{task}_s{seed}"
+    matches = sorted(
+        path for path in base.glob(f"{prefix}*/result.json")
+        if path.parent.name == prefix or path.parent.name.startswith((f"{prefix}-", f"{prefix}_"))
+    )
     return matches[-1] if matches else None
 
 
